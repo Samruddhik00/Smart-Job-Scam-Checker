@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block content %}
+<div class="kicker">Recruitment risk analyzer</div>
+<h1>{{ 'Review extracted text' if text else 'Check a job offer' }}</h1>
+<p class="intro">{{ 'Correct any errors and remove private details before analysis.' if text else 'Spot suspicious requests, see the evidence and decide what to verify before you apply.' }}</p>
+<div class="layout"><section class="panel">
+<div class="switch" role="group" aria-label="Input method">
+{% for key,label in [('text','Paste text'),('pdf','PDF'),('image','Image')] %}
+<button type="button" data-tab="{{ key }}" aria-pressed="{{ 'true' if key=='text' else 'false' }}">{{ icon(key) }} {{ label }}</button>
+{% endfor %}</div>
+<form method="post" action="/check" id="analysis" data-wait="Analyzing">
+{{ csrf() }}<input type="hidden" name="kind" value="{{ kind }}">
+<div class="line"><label for="ad">{{ 'Job description' if not text else kind+' · extracted text' }}</label><button type="button" class="link" id="clear">Clear</button></div>
+<textarea id="ad" name="text" required maxlength="12000" placeholder="Paste the job posting, recruiter message or offer letter here…">{{ text }}</textarea>
+<div class="count"><output id="count">0</output> / 12,000 characters</div>
+<label class="choice"><input type="checkbox" name="ai" value="yes"> Include Gemini context <small>Optional</small></label>
+<p class="note">If enabled and configured, Google receives the text with partial masking. Remove personal details first.</p>
+<button class="btn btn-primary w-100">{{ icon('search') }} Analyze Job</button>
+</form>
+<form hidden method="post" action="/extract" enctype="multipart/form-data" data-wait="Extracting text" id="upload">
+{{ csrf() }}<label id="filelabel" for="file">Choose a file</label>
+<input class="form-control my-3" required type="file" id="file" name="file">
+<p id="feedback"></p><p>Review and edit extracted text before running the check.</p>
+<button class="btn btn-primary w-100">Extract text {{ icon('arrow') }}</button></form>
+</section>
+<aside><section class="panel"><h2>Try a sample</h2><p>Load an example into the editor.</p>
+{% for k,label,detail,tone in [('suspicious','Suspicious offer','Online assistant','high'),('ambiguous','Mixed signals','Design trainee','mid'),('legitimate','Genuine-looking ad','Data analyst intern','low')] %}
+<button class="sample {{ tone }}" type="button" data-sample="{{ samples[k] }}"><i></i><span>{{ label }}<small>{{ detail }}</small></span>{{ icon('arrow') }}</button>
+{% endfor %}</section>
+<section class="privacy"><h2>{{ icon('lock') }} Your privacy</h2>
+<p>Checks are saved in this browser session’s history on the server. Clear history before leaving a shared device. Uploaded files are discarded after extraction.</p></section></aside></div>
+{% endblock %}

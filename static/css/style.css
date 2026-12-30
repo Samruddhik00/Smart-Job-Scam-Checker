@@ -1,0 +1,68 @@
+:root{--ink:#12233e;--muted:#52637c;--blue:#165bdd;--line:#dce4f0}
+body{background:#f4f7fc;color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(1100px,92%);margin:auto}
+header{background:#0d203c;color:white}
+header .wrap,nav,.line,.brand,.actions,.sample,.choice,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .wrap,.line,footer{justify-content:space-between}
+header a{text-decoration:none;color:#d5deef}
+.brand{font-size:19px;letter-spacing:-.6px;font-weight:700;color:white;gap:9px}
+.ico{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.brand .ico{color:#72baff;width:31px;height:31px}
+nav{gap:30px}
+nav a{font-size:14px;padding:24px 0 21px;border-bottom:3px solid transparent}
+nav a:hover,nav [aria-current]{color:white;border-color:#6fafff}
+main.wrap{padding:44px 0 54px;min-height:80vh}
+.kicker{color:#1956bb;letter-spacing:1.7px;text-transform:uppercase;font-weight:750;font-size:12px}
+h1{font-size:clamp(32px,4vw,42px);letter-spacing:-1.6px;font-weight:730;margin:6px 0 10px}
+h2{font-size:20px;font-weight:700;letter-spacing:-.45px;margin:0 0 8px}
+p,small,footer,li,.count{color:var(--muted)}
+.intro{font-size:17px;margin-bottom:28px}
+.layout{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:white;padding:26px;border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 14px #17336508;min-width:0}
+.panel+.panel,.privacy{margin-top:20px}
+.switch{display:flex;gap:4px;background:#eef2f8;padding:5px;border-radius:12px;margin-bottom:22px}
+.switch button{flex:1;color:#495c78;border:none;background:none;padding:10px 0;border-radius:8px;font-size:15px;font-weight:600}
+.switch [aria-pressed=true]{color:var(--blue);background:white;box-shadow:0 2px 5px #12335e20}
+.ico{margin-right:4px}
+label,.btn,.sample{font-weight:600}
+.link{border:0;background:none;color:var(--blue);font-size:14px}
+textarea{margin-top:9px;width:100%;display:block;min-height:225px;padding:16px;border:1px solid #bac9dd;border-radius:10px;color:var(--ink);font-size:15px}
+textarea:focus{outline:2px solid var(--blue)}
+.count{text-align:right;font-size:13px;margin:6px 0 16px}
+.choice{gap:9px;font-size:15px}
+.choice input{width:17px;height:17px;accent-color:var(--blue)}
+.choice small{background:#edf2fb;padding:1px 7px;font-weight:500;border-radius:5px}
+.note{font-size:13px;margin:5px 0 20px 26px}
+.btn{padding:10px 15px;border-radius:9px;font-size:15px}
+.btn-primary{background:var(--blue)}
+.btn-light{background:white;color:var(--blue);border-color:var(--line)}
+.w-100.btn{padding:13px;font-size:16px}
+aside p,aside li{font-size:14px}
+.sample{border:1px solid var(--line);border-radius:10px;padding:13px;width:100%;text-align:left;margin-top:11px;background:white;font-size:15px;color:var(--ink)}
+.sample:hover{background:#f6f9ff;border-color:#82aef9}
+.sample small{display:block;font-weight:400}
+.sample .ico{margin-left:auto;color:#516584}
+.low{--tone:#087550}.mid{--tone:#975000}.high{--tone:#c12e40}
+.sample i{width:9px;height:9px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 4px color-mix(in srgb,var(--tone) 10%,white)}
+.privacy{background:#e6effe;padding:21px 24px;border-radius:14px}
+.privacy h2{font-size:17px;color:#194887}
+p:last-child,ol:last-child{margin-bottom:0}
+footer{padding:22px 0;border-top:1px solid var(--line);font-size:13px}
+.tone,.score{color:var(--tone)}
+.score{font-size:34px}.score small{font-size:17px}
+progress{width:100%;height:17px;accent-color:var(--tone);margin:10px 0}
+article{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+article p{margin:7px 0;font-size:15px}
+blockquote,pre{background:#f2f6fb;border-radius:8px;padding:13px;white-space:pre-wrap;word-break:break-word;margin:12px 0}
+li{margin-bottom:10px}
+summary{font-weight:650}
+.preview{max-width:65%}
+.actions .form-control,.actions .form-select{flex:1;min-width:165px}
+@media(max-width:850px){
+.layout{grid-template-columns:100%}
+header .wrap{flex-direction:column;padding-top:16px;gap:2px}
+nav{gap:18px}nav a{font-size:13px;padding:12px 0}
+main.wrap{padding:28px 0}.panel{padding:17px}.preview{max-width:100%}
+.switch button{font-size:13px}.switch .ico{width:15px;margin:0}
+.intro{font-size:15px}.brand{font-size:17px}.actions{gap:7px}
+}

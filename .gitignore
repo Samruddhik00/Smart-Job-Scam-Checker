@@ -1,0 +1,11 @@
+venv/
+.venv/
+.env
+instance/*
+uploads/*
+__pycache__/
+.pytest_cache/
+*.db*
+*.pyc
+
+INTERVIEW_PREPARATION.md

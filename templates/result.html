@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% block title %}Risk report · Smart Job Scam Checker{% endblock %}{% block content %}
+<div class="kicker">{{ row.input_type }} · {{ row.created_at }} UTC</div>
+<div class="line mb-4"><h1>Risk report</h1><div class="actions"><a href="/" class="btn btn-light">Analyze Another Job</a><a class="btn btn-primary" href="/report/{{ row.id }}">Download PDF Report</a></div></div>
+{% for w in r.warnings %}<div class="alert alert-danger"><strong>Critical warning</strong> · {{ w }}</div>{% endfor %}
+<div class="layout"><div>
+<section class="panel {{ 'low' if r.score<30 else 'mid' if r.score<60 else 'high' }}">
+<div class="line"><h2 class="tone">{{ r.risk_level }}</h2><strong class="score">{{ r.score }}<small>/100</small></strong></div>
+<progress value="{{ r.score }}" max="100" aria-label="Risk score"></progress>
+<p>Manually weighted indicators. This score is not a statistically validated probability of fraud. A low score cannot confirm authenticity.</p></section>
+<section class="panel"><h2>Detected indicators ({{ r.findings|length }})</h2>
+{% for f in r.findings %}<article><div class="line"><strong>{{ f.name }}</strong><b>+{{ f.points }}</b></div>
+<small>{{ f.id }} · {{ f.severity }}</small><p>{{ f.description }}</p><blockquote>{{ f.evidence }}</blockquote>
+<p><strong>Check</strong> · {{ f.action }}</p></article>
+{% else %}<p>No configured indicators matched. Verify the employer before proceeding.</p>{% endfor %}</section>
+<details class="panel"><summary>Reviewed job text</summary><pre>{{ row.job_text }}</pre></details>
+</div><aside><section class="panel"><h2>What to verify</h2><ol>{% for s in r.steps %}<li>{{ s }}</li>{% endfor %}</ol></section>
+<section class="panel"><h2>Gemini context</h2>
+{% if row.ai %}<p>AI-generated guidance can be wrong. It does not change the score.</p>
+<p>{{ row.ai.summary }}</p>
+{% for k in ['warning_signs','positive_indicators','verification_steps','limitations'] %}<strong>{{ k.replace('_',' ')|capitalize }}</strong><ul>
+{% for item in row.ai[k] %}<li>{{ item }}</li>{% else %}<li>None reported</li>{% endfor %}</ul>{% endfor %}
+<p>{{ row.ai.recommendation }}</p>
+{% else %}<p>AI contextual analysis is currently unavailable. Rule-based results are still available.</p><small>AI requires consent and server configuration for each new check.</small>{% endif %}</section></aside></div>
+{% endblock %}

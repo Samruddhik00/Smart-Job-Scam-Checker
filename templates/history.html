@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Analysis History{% endblock %}{% block content %}
+<div class="kicker">Browser session</div><h1>Analysis History</h1>
+<p class="intro">Newest checks first. Clear this session’s records before closing the browser to remove them from the database.</p>
+<form class="actions mb-4" action="/history">
+<input class="form-control" type="search" placeholder="Search job text" aria-label="Search job text" name="q" maxlength="100" value="{{ q }}">
+<select class="form-select" name="level" aria-label="Risk category"><option value="">All risk levels</option>{% for l in levels %}<option {% if level==l %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+<button class="btn btn-primary">Filter</button><a class="btn btn-light" href="/history">Reset</a></form>
+{% for row in rows %}<section class="panel line"><div class="preview"><small>{{ row.created_at }} UTC · {{ row.input_type }}</small>
+<h2 class="tone {{ 'low' if row.score<30 else 'mid' if row.score<60 else 'high' }}">{{ row.score }}/100 · {{ row.risk_level }}</h2>{{ row.preview }}</div>
+<div class="actions"><a class="btn btn-light" href="/result/{{ row.id }}">View details</a>
+<form method="post" action="/history/{{ row.id }}/delete" data-confirm="Delete this analysis?">{{ csrf() }}<button class="btn btn-outline-danger">Delete</button></form></div></section>
+{% else %}<section class="panel">No matching analyses. <a href="/">Check a job offer</a></section>{% endfor %}
+<form class="mt-4" method="post" action="/history/clear" data-confirm="Permanently delete all analyses in this session, including hidden results?">{{ csrf() }}<button class="btn btn-outline-danger">Clear history</button></form>
+{% endblock %}

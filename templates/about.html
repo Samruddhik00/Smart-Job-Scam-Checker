@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<div class="kicker">About project</div><h1>Smart Job Scam Checker</h1>
+<p class="intro">AI-powered recruitment fraud risk analyzer for job seekers.</p>
+<section class="panel"><h2>Why check an offer?</h2><p>Recruiters can imitate employers and pressure applicants into paying fees or sharing credentials. This tool highlights wording worth checking before you respond.</p>
+<h2>How a check works</h2><ol>
+<li>Paste an ad or review text extracted by pdfplumber or Pillow and Tesseract OCR.</li>
+<li>Flask validates the text. Python regular expressions detect ten types of indicators, including fees, urgency and domain differences.</li>
+<li>Each rule contributes once. Points add up to at most 100. Scores of 0–29 indicate low detected risk, 30–59 need verification and 60–100 indicate high risk. Critical warnings stand alone.</li>
+<li>With permission, Gemini adds context. The rule score stays fixed. SQLite stores the result for your session. ReportLab builds a PDF on demand.</li></ol>
+<h2>Limits and future work</h2><p>English phrase matching can miss paraphrases or misunderstand negation. Neither matching domains nor an AI explanation confirms identity. We never visit submitted URLs. Future work could add multilingual OCR and evaluate weights against labeled ads.</p>
+<a href="/" class="btn btn-primary">Check an offer</a></section>{% endblock %}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Smart Job Scam Checker{% endblock %}</title>
+<link rel="stylesheet" href="/static/css/bootstrap.min.css">
+<link rel="stylesheet" href="/static/css/style.css">
+<script defer src="/static/js/script.js"></script></head>
+<body>
+{% macro icon(name) -%}<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="/static/icons.svg#{{ name }}"/></svg>{%- endmacro %}
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+<header><div class="wrap"><a class="brand" href="/">{{ icon('shield') }} Smart Job Scam Checker</a>
+<nav>{% for endpoint,label in [('home','Home'),('history','Analysis History'),('about','About Project')] %}
+<a href="{{ url_for(endpoint) }}" {% if request.endpoint==endpoint or endpoint=='home' and request.endpoint=='extract' %}aria-current="page"{% endif %}>{{ label }}</a>
+{% endfor %}</nav></div></header>
+<main class="wrap">{% block content %}{% endblock %}</main>
+<footer class="wrap">Smart Job Scam Checker <span>Recruitment risk screening · Independent verification recommended</span></footer>
+</body></html>
